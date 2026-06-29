@@ -1,0 +1,216 @@
+.header {
+  background-color: rgba(23, 23, 35, 0.8);
+  /* Semi-transparent background */
+  backdrop-filter: blur(10px);
+  /* Frosted glass effect */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color 0.3s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header.scrolled {
+  background-color: var(--color-dark--1);
+  /* Opaque on scroll */
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo h1 {
+  margin: 0;
+  color: var(--color-brand--1);
+  font-size: 1.8rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav li {
+  margin-left: 0.5rem;
+}
+
+.nav a {
+  color: var(--color-light--2);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 6px;
+  position: relative;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.buttonGroup {
+  display: flex;
+  align-items: center;
+  margin-left: 2rem;
+}
+
+.authButton {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--font-ibm-arabic);
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.authButton.primary {
+  background-color: var(--color-brand--1);
+  color: white;
+  border: 1px solid var(--color-brand--1);
+}
+
+.authButton.primary:hover {
+  background-color: #d65a00;
+  /* Darker brand color */
+  transform: translateY(-2px);
+}
+
+.authButton.secondary {
+  background-color: transparent;
+  color: var(--color-light--2);
+  border: 1px solid var(--color-light--2);
+  margin-right: 1rem;
+}
+
+.authButton.secondary:hover {
+  background-color: var(--color-light--2);
+  color: var(--color-dark--1);
+  transform: translateY(-2px);
+}
+
+.langButton {
+  background-color: var(--color-brand--2);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.langButton:hover {
+  background-color: var(--color-brand--1);
+}
+
+.menuToggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--color-light--2);
+}
+
+/* RTL support */
+:global([dir="rtl"]) .nav li {
+  margin-left: 0;
+  margin-right: 2rem;
+}
+
+:global([dir="rtl"]) .buttonGroup {
+  margin-left: 0;
+  margin-right: 2rem;
+}
+
+:global([dir="rtl"]) .authButton {
+  margin-right: 0;
+  margin-left: 1rem;
+}
+
+.nav.active ul {
+  width: 100%;
+}
+
+.nav.active a {
+  width: 100%;
+  background-color: #1f1f1f99;
+  display: inline-block;
+  padding: 20px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .menuToggle {
+    display: block;
+  }
+
+  .nav {
+    position: fixed;
+    top: 70px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 70px);
+    background-color: var(--color-dark--1);
+    flex-direction: column;
+    padding: 2rem;
+    transition: left 0.3s ease;
+  }
+
+  .nav.active {
+    left: 0;
+  }
+
+  .nav ul {
+    flex-direction: column;
+  }
+
+  .nav li {
+    margin: 1rem 0;
+  }
+
+  .buttonGroup {
+    align-self: flex-end;
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 25px;
+  }
+
+  .buttonGroup button {
+    padding: 10px 20px;
+  }
+
+  .authButton,
+  .langButton {
+    margin: 0;
+  }
+
+  /* RTL support for mobile */
+  :global([dir="rtl"]) .nav {
+    left: auto;
+    right: -100%;
+  }
+
+  :global([dir="rtl"]) .nav.active {
+    left: auto;
+    right: 0;
+  }
+}
